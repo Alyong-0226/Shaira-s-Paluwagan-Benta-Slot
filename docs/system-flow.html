@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shaira's Paluwagan and Benta Slot - System Flow</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1e293b; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 24pt; margin: 0 0 4pt; color: #0f172a; }
+  h2 { font-size: 15pt; margin: 0 0 3pt; color: #1f8bbd; }
+  h3 { font-size: 11pt; margin: 14pt 0 6pt; color: #0f172a; }
+  p.lead { color: #475569; margin: 0 0 12pt; }
+  .cover { display: flex; flex-direction: column; justify-content: center; min-height: 240mm; }
+  .cover img { width: 70px; margin-bottom: 14pt; }
+  .cover .sub { font-size: 13pt; color: #475569; }
+  .cover .meta { margin-top: 28pt; color: #64748b; font-size: 10pt; }
+  .band { height: 6px; background: #55bceb; border-radius: 3px; width: 90px; margin: 12pt 0; }
+
+  /* flow chart */
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .row { display: flex; gap: 10pt; justify-content: center; align-items: stretch; width: 100%; }
+  .box { border: 1.5px solid #55bceb; background: #eef8fd; border-radius: 8px; padding: 6pt 10pt; text-align: center; min-width: 130pt; max-width: 260pt; }
+  .box b { display: block; color: #0f172a; }
+  .box small { color: #475569; font-size: 8.5pt; display: block; margin-top: 1pt; }
+  .start { background: #1f8bbd; border-color: #1f8bbd; color: #fff; border-radius: 20px; }
+  .start b, .start small { color: #fff; }
+  .end { background: #ecfdf5; border-color: #10b981; }
+  .warn { background: #fffbeb; border-color: #f59e0b; }
+  .stop { background: #fef2f2; border-color: #ef4444; }
+  .decision { background: #fff; border: 1.5px dashed #1f8bbd; border-radius: 8px; font-style: italic; }
+  .arrow { color: #1f8bbd; font-size: 14pt; line-height: 1; margin: 2pt 0; text-align: center; }
+  .branch { display: flex; gap: 10pt; justify-content: center; width: 100%; }
+  .col { display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 600; color: #1f8bbd; margin-bottom: 2pt; }
+
+  table { border-collapse: collapse; width: 100%; margin-top: 6pt; font-size: 9.5pt; }
+  th, td { border: 1px solid #e2e8f0; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; }
+  ul { margin: 4pt 0 0 16pt; padding: 0; }
+  li { margin: 2pt 0; }
+  .note { border-left: 3px solid #55bceb; background: #f8fafc; padding: 6pt 10pt; margin-top: 10pt; font-size: 9.5pt; color: #334155; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8pt 10pt; }
+  .card h4 { margin: 0 0 4pt; font-size: 10.5pt; color: #1f8bbd; }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<section class="page cover">
+  <img src="../public/logo.png" alt="">
+  <h1>Shaira's Paluwagan and Benta Slot</h1>
+  <div class="sub">System Flow</div>
+  <div class="band"></div>
+  <p class="lead">How the admin website works, step by step: groups, members, payments, payouts, Benta Slot sales, notifications and backups.</p>
+  <div class="meta">Version: December 14, 2026 · Admin-only website · Demo login: admin / demo1234</div>
+</section>
+
+<!-- Overview -->
+<section class="page">
+  <h2>1. System overview</h2>
+  <p class="lead">Only the admin (Shaira) logs in. Members and buyers never use the website; they send proof of payment through Messenger and Shaira records it here.</p>
+
+  <h3>Sidebar</h3>
+  <table>
+    <tr><th style="width:34%">Menu</th><th>What it is for</th></tr>
+    <tr><td>Overview / Dashboard</td><td>Totals at a glance: members, groups, collections, unpaid and overdue, Benta Slot. Quick buttons for the common tasks.</td></tr>
+    <tr><td>Paluwagan Management</td><td>Tabs: <b>Groups</b> (create, add members, archive) and <b>Payout Schedule</b> (who gets paid when, release payouts).</td></tr>
+    <tr><td>Member Management</td><td>Everyone in one list. Add, edit, mark inactive, open a member's page.</td></tr>
+    <tr><td>Benta Slot Management</td><td>Tabs: <b>Slot Sales</b> (sell, add buyer, pay seller, reverse) and <b>Buyers</b>.</td></tr>
+    <tr><td>Payment Approvals</td><td>Tabs: <b>Approve Payments</b> (record a payment as Paid) and <b>Payment History</b>.</td></tr>
+    <tr><td>Collections and Financial Reports</td><td>Collections, unpaid and overdue, payouts, Benta Slot, cash position. Print or export CSV.</td></tr>
+    <tr><td>Activity Log</td><td>Every action, newest first, with category tabs, date range and name search.</td></tr>
+    <tr><td>Notifications</td><td>Overdue payments, payouts due or delayed, sale issues. Mark All as Read.</td></tr>
+    <tr><td>Settings</td><td>Admin Profile, Archived Groups, Export Data (backup).</td></tr>
+  </table>
+
+  <h3>The paluwagan cycle at a glance</h3>
+  <div class="flow">
+    <div class="box start"><b>Log in as admin</b></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Create a Paluwagan Group</b><small>name, contribution, weekly or monthly, start date</small></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Add members</b><small>each new member takes the next payout position</small></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Every period: approve payments</b><small>members pay through Messenger, admin marks them Paid</small></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>On each payout date: release the payout</b><small>to the member in that position (or the Benta Slot buyer)</small></div>
+    <div class="arrow">↓</div>
+    <div class="box end"><b>All payouts released → group Completed</b><small>archive it to move it to Settings &gt; Archived Groups</small></div>
+  </div>
+</section>
+
+<!-- Groups -->
+<section class="page">
+  <h2>2. Paluwagan groups</h2>
+  <p class="lead">There is no member limit. The payout amount and number of periods follow the number of members.</p>
+
+  <div class="flow">
+    <div class="box start"><b>Create Paluwagan Group</b></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Fill in 4 fields</b><small>Group Name · Contribution Amount · Payment Frequency · Start Date (Description optional)</small></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Group is created with 0 members</b><small>status: Open</small></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Add Member</b><small>pick a person (or add a new one) · they take position N + 1</small></div>
+    <div class="arrow">↓</div>
+    <div class="box warn"><b>System recalculates automatically</b><small>Payout = contribution × members · Periods = members · due dates and payout dates</small></div>
+    <div class="arrow">↓</div>
+    <div class="box decision"><b>Start date reached?</b></div>
+    <div class="branch">
+      <div class="col"><span class="tag">No</span><div class="box"><b>Open</b><small>members can still join</small></div></div>
+      <div class="col"><span class="tag">Yes</span><div class="box"><b>Active</b><small>payments and payouts run; late joiners owe past periods</small></div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="box end"><b>Completed</b><small>when every payout is released</small></div>
+  </div>
+
+  <h3>Rules</h3>
+  <ul>
+    <li>Status is always automatic: Open → Active → Completed.</li>
+    <li>Paid periods and released payouts are never changed by a recalculation.</li>
+    <li>A member can be removed only if they have no payment, no released payout and no Benta Slot sale.</li>
+  </ul>
+
+  <h3>Archive and restore</h3>
+  <div class="flow">
+    <div class="row">
+      <div class="box"><b>Group page → Archive</b><small>confirm</small></div>
+      <div class="arrow" style="align-self:center">→</div>
+      <div class="box"><b>Settings › Archived Groups</b><small>search, view members, payments, payouts</small></div>
+      <div class="arrow" style="align-self:center">→</div>
+      <div class="box end"><b>Restore</b><small>confirm · back in Paluwagan Management</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Members & payments -->
+<section class="page">
+  <h2>3. Members and payments</h2>
+
+  <h3>Add a member</h3>
+  <div class="flow">
+    <div class="box start"><b>Member Management → Add Member</b></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Full name</b> (required)<small>contact number, Messenger name, address, notes (optional)</small></div>
+    <div class="arrow">↓</div>
+    <div class="box decision"><b>Join a group now?</b></div>
+    <div class="branch">
+      <div class="col"><span class="tag">Yes</span><div class="box"><b>Pick the group and date joined</b><small>payout position is shown automatically</small></div></div>
+      <div class="col"><span class="tag">Later</span><div class="box"><b>Member page → Add to a Group</b></div></div>
+    </div>
+  </div>
+
+  <h3>Approve a payment (one step)</h3>
+  <div class="flow">
+    <div class="box start"><b>Member sends proof through Messenger</b></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Payment Approvals → Approve Payment</b></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Pick member → group → period</b><small>amount fills in · date · method (GCash, bank, cash) · reference (optional)</small></div>
+    <div class="arrow">↓</div>
+    <div class="box decision"><b>Same payment already recorded?</b></div>
+    <div class="branch">
+      <div class="col"><span class="tag">Yes</span><div class="box warn"><b>Warning shown</b><small>check before approving again</small></div></div>
+      <div class="col"><span class="tag">No</span><div class="box end"><b>Saved as Paid</b><small>appears in Payment History and the Activity Log</small></div></div>
+    </div>
+  </div>
+
+  <h3>Contribution status</h3>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td><b>Paid</b></td><td>Approved by the admin.</td></tr>
+    <tr><td><b>Unpaid</b></td><td>Not paid yet and the due date has not passed.</td></tr>
+    <tr><td><b>Overdue</b></td><td>Not paid and the due date has passed. Shows in Notifications and on the dashboard.</td></tr>
+  </table>
+  <div class="note">There is no pending queue and no rejected status. A payment is only entered once the money is confirmed.</div>
+</section>
+
+<!-- Payouts -->
+<section class="page">
+  <h2>4. Payout release</h2>
+  <p class="lead">Send the money outside the website first (GCash, bank or cash), then record it here in one form.</p>
+
+  <div class="flow">
+    <div class="box start"><b>Paluwagan Management → Payout Schedule</b><small>Upcoming · Delayed · Payout History</small></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Release payout</b> on the member's row</div>
+    <div class="arrow">↓</div>
+    <div class="box decision"><b>Slot has an unfinished Benta Slot sale?</b></div>
+    <div class="branch">
+      <div class="col"><span class="tag">Yes</span><div class="box stop"><b>Blocked</b><small>finish or cancel the sale first</small></div></div>
+      <div class="col"><span class="tag">No</span><div class="box"><b>Fill in</b><small>amount (pre-filled) · date sent · method · reference</small></div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="box decision"><b>Recipient still owes contributions?</b></div>
+    <div class="branch">
+      <div class="col"><span class="tag">Yes</span><div class="box warn"><b>Note shown</b><small>payout still released in full; collect the balance separately</small></div></div>
+      <div class="col"><span class="tag">No</span><div class="box"><b>Nothing extra</b></div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="box end"><b>Click "Release ₱…"</b><small>payout marked Released · locked · logged</small></div>
+  </div>
+
+  <h3>Payout status</h3>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td><b>Scheduled</b></td><td>Payout date is in the future.</td></tr>
+    <tr><td><b>Due</b></td><td>Payout date is today or near.</td></tr>
+    <tr><td><b>Delayed</b></td><td>Payout date has passed and it is not released yet.</td></tr>
+    <tr><td><b>Released</b></td><td>Money sent and recorded.</td></tr>
+  </table>
+</section>
+
+<!-- Benta Slot -->
+<section class="page">
+  <h2>5. Benta Slot (selling a payout)</h2>
+  <p class="lead">A member sells their future payout for cash now. <b>The buyer pays the selling price and receives the payout. The seller keeps paying all remaining contributions.</b></p>
+
+  <div class="flow">
+    <div class="box start"><b>Benta Slot Management → Sell a Slot</b></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Choose a slot</b><small>only slots that can be sold are listed: payout in the future, never sold, seller has no overdue payments</small></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Enter the selling price</b><small>cannot be more than the payout</small></div>
+    <div class="arrow">↓</div>
+    <div class="box decision"><b>Is there a buyer?</b></div>
+    <div class="branch">
+      <div class="col">
+        <span class="tag">No</span>
+        <div class="box"><b>List as Available</b></div>
+        <div class="arrow">↓</div>
+        <div class="box"><b>Later: Add buyer</b></div>
+      </div>
+      <div class="col">
+        <span class="tag">Yes</span>
+        <div class="box decision"><b>Has the buyer paid?</b></div>
+        <div class="branch">
+          <div class="col"><span class="tag">No</span><div class="box"><b>Reserve for buyer</b></div><div class="arrow">↓</div><div class="box"><b>Later: Record buyer payment</b></div></div>
+          <div class="col"><span class="tag">Yes</span><div class="box end"><b>Sell slot</b><small>transferred at once</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="box decision"><b>"I already gave the seller the money" ticked?</b></div>
+    <div class="branch">
+      <div class="col"><span class="tag">Yes</span><div class="box end"><b>Seller proceeds paid</b></div></div>
+      <div class="col"><span class="tag">No</span><div class="box warn"><b>Stays in "Needs action"</b><small>click Mark Seller Paid later</small></div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Payout date → Release payout to the buyer</b><small>in full; seller's contributions are not taken from it</small></div>
+    <div class="arrow">↓</div>
+    <div class="box end"><b>Sale Completed</b><small>leaves the Benta Slot page once the seller is paid</small></div>
+  </div>
+</section>
+
+<section class="page">
+  <h2>5. Benta Slot (continued)</h2>
+
+  <h3>Who pays what after a sale</h3>
+  <table>
+    <tr><th></th><th>Seller (original member)</th><th>Buyer</th></tr>
+    <tr><td>Selling price</td><td>Receives it</td><td>Pays it</td></tr>
+    <tr><td>Remaining contributions</td><td><b>Keeps paying all of them</b></td><td>Pays nothing</td></tr>
+    <tr><td>Payout</td><td>Does not receive it</td><td><b>Receives it in full</b></td></tr>
+  </table>
+
+  <h3>Reverse a transfer</h3>
+  <div class="flow">
+    <div class="box start"><b>Sale card → Reverse</b></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Summary shown</b><small>buyer gets back the price · seller returns the money if already paid · slot goes back to the seller</small></div>
+    <div class="arrow">↓</div>
+    <div class="box"><b>Type a reason</b><small>amounts are pre-filled; "Change amounts" if different · date · method</small></div>
+    <div class="arrow">↓</div>
+    <div class="box warn"><b>Button unlocks after a 5-second countdown</b></div>
+    <div class="arrow">↓</div>
+    <div class="box end"><b>Reversed</b><small>sale Cancelled · seller holds the slot again</small></div>
+  </div>
+
+  <h3>Sale status</h3>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td><b>Available</b></td><td>Listed, no buyer yet.</td></tr>
+    <tr><td><b>Reserved</b></td><td>Buyer chosen, waiting for their payment.</td></tr>
+    <tr><td><b>Transferred</b></td><td>Buyer paid; the payout now goes to the buyer.</td></tr>
+    <tr><td><b>Completed</b></td><td>Payout released to the buyer.</td></tr>
+    <tr><td><b>Cancelled</b></td><td>Cancelled before transfer, or reversed.</td></tr>
+  </table>
+</section>
+
+<!-- Notifications, log, settings -->
+<section class="page">
+  <h2>6. Notifications, Activity Log and Settings</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Notifications</h4>
+      <ul>
+        <li>Overdue contributions</li>
+        <li>Payouts due soon or delayed</li>
+        <li>Benta Slot sales waiting for payment</li>
+        <li>Blocked or duplicate actions</li>
+      </ul>
+      <p>Unread items show a red dot; the count shows in the sidebar. <b>Mark All as Read</b> clears it.</p>
+    </div>
+    <div class="card">
+      <h4>Activity Log</h4>
+      <p>Every action is recorded automatically, newest first.</p>
+      <ul>
+        <li>Tabs: All, Payments, Payouts, Members, Paluwagan Groups, Benta Slot, Buyers, Settings</li>
+        <li>Date range and Search by name</li>
+        <li>Export CSV</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Settings › Admin Profile</h4>
+      <p>Name, email and password.</p>
+    </div>
+    <div class="card">
+      <h4>Settings › Archived Groups</h4>
+      <p>Name, members, contribution, frequency, date archived. Search, view, Restore. Records are kept.</p>
+    </div>
+  </div>
+
+  <h3>Export Data (backup)</h3>
+  <div class="flow">
+    <div class="box start"><b>Settings → Export Data</b></div>
+    <div class="arrow">↓</div>
+    <div class="branch">
+      <div class="col"><div class="box"><b>Excel (.xlsx)</b><small>9 sheets</small></div></div>
+      <div class="col"><div class="box"><b>CSV (.zip)</b><small>9 CSV files</small></div></div>
+      <div class="col"><div class="box"><b>Full backup (.json)</b><small>every record</small></div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="box end"><b>Shairas-Paluwagan-Backup-YYYY-MM-DD</b><small>members, groups, archived groups, schedules, payments, payouts, Benta Slots, buyers, activity log</small></div>
+  </div>
+
+  <div class="note"><b>Current limitation:</b> the website keeps data in the browser's memory only. Refreshing the page clears everything, so export a backup before closing. A database is needed before real day-to-day use.</div>
+</section>
+
+</body>
+</html>
