@@ -8,6 +8,8 @@ An admin-only website for Shaira to run paluwagan (rotating savings) groups and 
 
 - Branding: "Shaira's Paluwagan and Benta Slot", logo `public/logo.png`
 - Login: username `admin` (= Supabase Auth user `admin@shairaspaluwagan.app`). The password is stored only in Supabase Auth; change it in Settings
+- Live site: https://shairas-paluwagan.vercel.app (Vercel project `shairas-paluwagan`, account alyong26; env vars set for Production/Preview/Development; Vercel Authentication turned off so Shaira reaches the app's own login)
+- Repository: https://github.com/Alyong-0226/Shaira-s-Paluwagan-Benta-Slot (branch `main`)
 - GitHub: account Alyong-0226 · Vercel: account alyong26 · Supabase: org "Alyong-0226's Org", project `bxgrbqpitfpuwmemraoc` ("MY BUSINESS HUB – PALUWAGAN & BENTA SLOT MANAGEMENT SYSTEM", Singapore)
 
 ## Tech
